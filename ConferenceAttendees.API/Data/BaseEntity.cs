@@ -1,12 +1,11 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+namespace ConferenceAttendees.Api.Data;
 
-namespace ConferenceAttendees.Api.Data
+public abstract class BaseEntity
 {
-    public abstract class BaseEntity
-    {
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        [Key]
-        public Guid Id { get; set; }
-    }
+    public Guid Id { get; set; }
+}
+
+public interface ICatalogItem
+{
+    string Name { get; set; }
 }

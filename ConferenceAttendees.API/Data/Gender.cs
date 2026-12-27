@@ -1,10 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace ConferenceAttendees.Api.Data
+namespace ConferenceAttendees.Api.Data;
+
+public class Gender : BaseEntity, ICatalogItem
 {
-    public class Gender : BaseEntity
-    {
-        [StringLength(50)]
-        public string Name { get; set; } = null!;
-    }
+    [StringLength(50)]
+    public string Name { get; set; } = null!;
 }

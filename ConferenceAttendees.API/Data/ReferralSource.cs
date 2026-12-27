@@ -1,10 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace ConferenceAttendees.Api.Data
+namespace ConferenceAttendees.Api.Data;
+
+public class ReferralSource : BaseEntity, ICatalogItem
 {
-    public class ReferralSource : BaseEntity
-    {
-        [StringLength(50)]
-        public string Name { get; set; } = null!;
-    }
+    [StringLength(50)]
+    public string Name { get; set; } = null!;
 }

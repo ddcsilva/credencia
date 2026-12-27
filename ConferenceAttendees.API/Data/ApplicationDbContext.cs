@@ -1,24 +1,25 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
-namespace ConferenceAttendees.Api.Data
+namespace ConferenceAttendees.Api.Data;
+
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : DbContext(options)
 {
-    public class ApplicationDbContext : DbContext
+    public DbSet<Attendee> Attendees => Set<Attendee>();
+    public DbSet<Gender> Genders => Set<Gender>();
+    public DbSet<JobRole> JobRoles => Set<JobRole>();
+    public DbSet<ReferralSource> ReferralSources => Set<ReferralSource>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
 
-        }
-
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);
-            base.OnModelCreating(modelBuilder);
-        }
-
-        public DbSet<Attendee> Attendees { get; set; }
-        public DbSet<Gender> Genders { get; set; }
-        public DbSet<JobRole> JobRoles { get; set; }
-        public DbSet<ReferralSource> ReferralSources { get; set; }
-
+        var attendee = modelBuilder.Entity<Attendee>();
+        attendee.HasOne(a => a.Gender).WithMany().HasForeignKey(a => a.GenderId)
+            .OnDelete(DeleteBehavior.Restrict);
+        attendee.HasOne(a => a.JobRole).WithMany().HasForeignKey(a => a.JobRoleId)
+            .OnDelete(DeleteBehavior.Restrict);
+        attendee.HasOne(a => a.ReferralSource).WithMany().HasForeignKey(a => a.ReferralSourceId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

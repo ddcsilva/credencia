@@ -17,7 +17,7 @@ namespace ConferenceAttendees.API.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -182,19 +182,19 @@ namespace ConferenceAttendees.API.Migrations
                     b.HasOne("ConferenceAttendees.Api.Data.Gender", "Gender")
                         .WithMany()
                         .HasForeignKey("GenderId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ConferenceAttendees.Api.Data.JobRole", "JobRole")
                         .WithMany()
                         .HasForeignKey("JobRoleId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("ConferenceAttendees.Api.Data.ReferralSource", "ReferralSource")
                         .WithMany()
                         .HasForeignKey("ReferralSourceId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Gender");
