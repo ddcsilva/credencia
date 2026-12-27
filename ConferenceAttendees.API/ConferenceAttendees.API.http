@@ -1,6 +1,50 @@
-@ConferenceAttendees.API_HostAddress = http://localhost:5176
+@base = http://localhost:5176/api
 
-GET {{ConferenceAttendees.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Consultar os catálogos
+GET {{base}}/Genders
 
 ###
+GET {{base}}/JobRoles
+
+###
+GET {{base}}/ReferralSources
+
+### Cadastrar com opções da base inicial
+# @name create
+POST {{base}}/Attendees
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Costa",
+  "emailAddress": "ana@example.org",
+  "phoneNumber": "11955550101",
+  "companyName": "Exemplo",
+  "genderId": "b66910d4-f789-473d-b997-16efabdcb5d3",
+  "jobRoleId": "14c05cd3-7064-46b4-9d61-d003942d4c05",
+  "referralSourceId": "f2118fcd-7413-42f7-b4cc-a2f6089145c4"
+}
+
+### Listar
+GET {{base}}/Attendees?page=1&pageSize=10
+
+### Consultar o registro criado
+GET {{base}}/Attendees/{{create.response.body.$.id}}
+
+### Atualizar
+PUT {{base}}/Attendees/{{create.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "firstName": "Ana",
+  "lastName": "Costa",
+  "emailAddress": "ana@example.org",
+  "phoneNumber": "11955550101",
+  "companyName": "Outra empresa",
+  "genderId": "b66910d4-f789-473d-b997-16efabdcb5d3",
+  "jobRoleId": "14c05cd3-7064-46b4-9d61-d003942d4c05",
+  "referralSourceId": "f2118fcd-7413-42f7-b4cc-a2f6089145c4"
+}
+
+### Remover apenas o registro criado nesta sessão
+DELETE {{base}}/Attendees/{{create.response.body.$.id}}

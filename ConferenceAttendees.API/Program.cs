@@ -1,4 +1,6 @@
+using ConferenceAttendees.Api.Contracts;
 using ConferenceAttendees.Api.Data;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -28,14 +30,34 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     }
 });
 
+if (!builder.Environment.IsDevelopment())
+{
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.Authority = builder.Configuration["Jwt:Authority"];
+            options.Audience = builder.Configuration["Jwt:Audience"];
+        });
+    builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+        .Validate(options => !string.IsNullOrWhiteSpace(options.Authority) &&
+            !string.IsNullOrWhiteSpace(options.Audience), "Configure Jwt:Authority and Jwt:Audience.")
+        .ValidateOnStart();
+    builder.Services.AddAuthorization();
+}
+
 builder.Services.AddControllers();
 builder.Services.AddProblemDetails();
-builder.Services.AddSwaggerGen(options => options.SwaggerDoc("v1", new()
+builder.Services.AddExceptionHandler<DatabaseConflictHandler>();
+builder.Services.AddSwaggerGen(options =>
 {
-    Title = "Conference Attendees API",
-    Version = "v1",
-    Description = "Cadastro de participantes de conferências, cargos, gêneros e origens de indicação."
-}));
+    options.SchemaFilter<ExampleSchemaFilter>();
+    options.SwaggerDoc("v1", new()
+    {
+        Title = "Conference Attendees API",
+        Version = "v1",
+        Description = "Cadastro de participantes de conferências, cargos, gêneros e origens de indicação."
+    });
+});
 
 var app = builder.Build();
 
@@ -66,9 +88,13 @@ if (app.Environment.IsDevelopment())
 else
 {
     app.UseHttpsRedirection();
+    app.UseAuthentication();
+    app.UseAuthorization();
 }
 
-app.MapControllers();
+var controllers = app.MapControllers();
+if (!app.Environment.IsDevelopment())
+    controllers.RequireAuthorization();
 app.Run();
 
 public partial class Program;
