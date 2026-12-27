@@ -143,9 +143,14 @@ public sealed class ApiTests : IDisposable
 
     [Theory]
     [InlineData("/", "text/html")]
+    [InlineData("/app.js", "text/javascript")]
+    [InlineData("/app.css", "text/css")]
+    [InlineData("/registry.js", "text/javascript")]
+    [InlineData("/examples.js", "text/javascript")]
+    [InlineData("/console.html", "text/html")]
     [InlineData("/console.js", "text/javascript")]
     [InlineData("/console.css", "text/css")]
-    public async Task Development_ConsoleAssets_AreServed(string path, string mediaType)
+    public async Task Development_WebAssets_AreServed(string path, string mediaType)
     {
         using var response = await client.GetAsync(path);
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);

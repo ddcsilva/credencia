@@ -44,7 +44,7 @@ public class AuthenticationTests
         var response = await client.GetAsync("/api/Attendees");
         Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
         Assert.Equal("Bearer", Assert.Single(response.Headers.WwwAuthenticate).Scheme);
-        foreach (var path in new[] { "/", "/index.html", "/console.js", "/swagger/index.html" })
+        foreach (var path in new[] { "/", "/index.html", "/app.js", "/console.html", "/console.js", "/swagger/index.html" })
             Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(path)).StatusCode);
     }
 

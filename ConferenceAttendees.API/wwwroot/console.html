@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Conference Attendees · Console da API</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="console.css" />
+    <script type="module" src="console.js"></script>
+  </head>
+  <body>
+    <header>
+      <button
+        class="icon mobile"
+        id="menu"
+        aria-label="Abrir endpoints"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        data-icon="menu"
+      ></button>
+      <a class="back" href="/" title="Voltar ao Credencia" aria-label="Voltar ao Credencia"><img src="symbol.svg" width="38" height="38" alt=""></a>
+      <strong>Testar API</strong>
+      <span class="version">v1</span>
+      <span id="connection" role="status">Conectando</span>
+      <a href="/swagger" target="_blank" rel="noopener" data-icon="external">Swagger</a>
+    </header>
+    <div class="layout">
+      <div id="shade" hidden></div>
+      <aside id="sidebar">
+        <div class="row">
+          <h2>Endpoints</h2>
+          <span id="count"></span>
+          <button class="icon mobile" id="close" data-icon="close" aria-label="Fechar endpoints"></button>
+        </div>
+        <label class="search" data-icon="search"
+          ><input type="search" placeholder="Buscar endpoint" aria-label="Buscar endpoint" id="filter"
+        /></label>
+        <nav aria-label="Endpoints da API"></nav>
+      </aside>
+      <main>
+        <div class="crumb" id="resource"></div>
+        <h1 tabindex="-1"></h1>
+        <form novalidate>
+          <div class="request row">
+            <span id="method" class="badge"></span>
+            <code id="url"></code>
+            <button id="send" class="primary" data-icon="send" type="submit">Enviar</button>
+          </div>
+          <div id="params"></div>
+          <div id="payload" hidden>
+            <div class="row">
+              <h2>Corpo</h2>
+              <div class="switch">
+                <button type="button" id="fieldsMode" aria-pressed="true">Formulário</button>
+                <button type="button" id="rawMode" aria-pressed="false">JSON</button>
+              </div>
+            </div>
+            <div id="fields" class="grid"></div>
+            <textarea id="json" spellcheck="false" aria-label="Corpo em JSON" hidden></textarea>
+          </div>
+          <p role="alert" id="error" hidden></p>
+        </form>
+        <section id="response" aria-labelledby="responseTitle">
+          <div class="row response-head">
+            <h2 id="responseTitle">Resposta</h2>
+            <div id="meta" role="status"></div>
+            <button
+              class="icon"
+              id="copy"
+              data-icon="copy"
+              title="Copiar resposta"
+              aria-label="Copiar resposta"
+              disabled
+            ></button>
+            <button
+              class="icon"
+              id="expand"
+              data-icon="expand"
+              title="Expandir resposta"
+              aria-label="Expandir resposta"
+            ></button>
+          </div>
+          <div class="tabs row">
+            <button id="bodyTab" aria-pressed="true">Corpo</button>
+            <button id="tableTab" aria-pressed="false">Tabela</button>
+            <button id="headersTab" aria-pressed="false">Cabeçalhos</button>
+            <span id="format"></span>
+          </div>
+          <div id="output"></div>
+        </section>
+        <div id="notice" role="status"></div>
+      </main>
+    </div>
+    <dialog aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Excluir registro?</h2>
+      <p></p>
+      <form method="dialog" class="row">
+        <button value="cancel" autofocus>Cancelar</button>
+        <button class="primary danger" value="delete">Excluir</button>
+      </form>
+    </dialog>
+  </body>
+</html>

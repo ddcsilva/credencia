@@ -1,12 +1,12 @@
-# Conference Attendees API
+# Credencia · Gestão de participantes
 
 [![CI](https://github.com/ddcsilva/conference-attendees-api/actions/workflows/ci.yml/badge.svg)](https://github.com/ddcsilva/conference-attendees-api/actions/workflows/ci.yml)
 
-API REST em C# para cadastrar participantes de uma conferência e consultar como souberam do evento. Cada participante tem dados de contato, empresa e vínculos com três catálogos editáveis — gênero, cargo e origem de indicação.
+Mini sistema para organizar as inscrições de uma conferência. A equipe pode localizar um participante pelo nome, conferir seus dados, imprimir o crachá e exportar uma lista filtrada para a recepção.
 
-O projeto de estudo usa **ASP.NET Core 10** com controllers, **Entity Framework Core 10**, SQL Server e SQLite. O painel de testes em HTML, CSS e JavaScript permite experimentar os 21 endpoints no navegador. O próprio ASP.NET Core serve o painel, sem dependências de frontend ou etapa de compilação adicional.
+![Credencia com busca, filtros e inscrições fictícias](docs/participantes.png)
 
-![Painel de testes com a consulta de cargos e o JSON retornado pela API](docs/console.png)
+O projeto de estudo combina uma API REST em **C# e ASP.NET Core 10**, **Entity Framework Core 10**, SQL Server ou SQLite e uma interface em HTML, CSS e JavaScript. A aplicação serve os arquivos do navegador diretamente, sem exigir Node.js. O console técnico e o Swagger continuam disponíveis para testar os 21 endpoints.
 
 ## Executar localmente
 
@@ -18,13 +18,29 @@ cd conference-attendees-api
 dotnet run --project ConferenceAttendees.API --launch-profile http
 ```
 
-Abra o [painel de testes](http://localhost:5176/). O [Swagger UI](http://localhost:5176/swagger) e o [documento OpenAPI](http://localhost:5176/swagger/v1/swagger.json) também ficam disponíveis. O perfil `http` usa o ambiente `Development`. Sem uma conexão SQL Server configurada, a primeira execução cria o arquivo local `ConferenceAttendees.API/conference.db` com dez opções distribuídas pelos três catálogos.
+Abra o [Credencia](http://localhost:5176/). O perfil `http` usa o ambiente `Development`. Sem uma conexão SQL Server configurada, a primeira execução cria o arquivo local `ConferenceAttendees.API/conference.db` com dez opções distribuídas pelos três catálogos.
 
 > O perfil de desenvolvimento permite acesso anônimo. Mantenha-o em localhost e use dados fictícios. O arquivo SQLite fica fora do Git e conserva os dados entre execuções.
 
-### Usar o painel de testes
+## Gerenciar inscrições
 
-A tela inicial consulta os cargos e exibe o status HTTP, a duração e o corpo da resposta. Para testar um cadastro, siga estes passos.
+1. Em **Participantes**, escolha **Novo participante** para preencher os dados de contato, a empresa, o cargo, o gênero e a origem da inscrição.
+2. Use a busca por nome, e-mail, telefone ou empresa. Combine os filtros de cargo e origem. **Exportar CSV** inclui todas as páginas que atendem aos filtros.
+3. Clique no nome para abrir a ficha. **Imprimir crachá** imprime somente o nome, a empresa e o cargo, sem dados de contato.
+4. Use os botões de edição e exclusão na linha do participante. O sistema pede confirmação antes de excluir.
+5. Em **Cargos**, **Gêneros** e **Origens**, mantenha as opções do formulário. Cada item indica quantas inscrições dependem dele. A interface traduz os valores iniciais para português sem alterar os nomes armazenados na API.
+
+Com a lista vazia, **Carregar exemplos** grava 12 inscrições fictícias no banco selecionado. Para removê-las, use **Opções → Remover exemplos** no mesmo navegador e endereço. O navegador guarda os identificadores e os valores de referência desses exemplos no armazenamento local. A limpeza preserva registros modificados e cadastros manuais.
+
+A interface foi pensada para conferências pequenas. Ela carrega as páginas da API em lotes de até 100 registros e faz a busca e a exportação no navegador. Use **Opções → Atualizar dados** após mudanças em outra janela.
+
+## Testar a API
+
+Abra **Opções → Testar API** para acessar o [console](http://localhost:5176/console.html). Também é possível abrir o [Swagger UI](http://localhost:5176/swagger) e o [documento OpenAPI](http://localhost:5176/swagger/v1/swagger.json).
+
+![Console com a consulta de cargos e o JSON retornado pela API](docs/console.png)
+
+O console consulta os cargos e exibe o status HTTP, a duração e o corpo da resposta. Para testar um cadastro, siga estes passos.
 
 1. Escolha **Participantes → Cadastrar participante**. Revise os dados fictícios, selecione as opções dos catálogos e clique em **Enviar**. Para testar entradas inválidas, alterne de **Formulário** para **JSON**.
 2. Na resposta `201 Created`, abra **Tabela**. Os ícones da linha permitem consultar, editar ou excluir o registro. A aba **Cabeçalhos** mostra o endereço em `Location`.
@@ -81,7 +97,7 @@ O SQLite de desenvolvimento usa `EnsureCreated` e não recebe as migrações do 
 
 ### Fora de Development
 
-Configure SQL Server, HTTPS e um provedor de identidade OpenID Connect. A API exige um token de acesso JWT em `Authorization: Bearer <token>` em todos os controllers. O painel de testes e o Swagger ficam desativados.
+Configure SQL Server, HTTPS e um provedor de identidade OpenID Connect. A API exige um token de acesso JWT em `Authorization: Bearer <token>` em todos os controllers. O sistema web, o console e o Swagger ficam desativados.
 
 | Variável | Valor esperado |
 | --- | --- |
@@ -105,6 +121,6 @@ Os [testes de integração](ConferenceAttendees.API.Tests) usam xUnit e `WebAppl
 
 Os [três commits iniciais](https://github.com/ddcsilva/conference-attendees-api/commits/55426c57ab2d63b07ee87d299d0ce3ecb4da07f2) foram registrados por Danilo Silva em 22 de março de 2025. Eles contêm uma API em .NET 8 com SQL Server. Os três arquivos de configuração dos catálogos coincidem, inclusive nos dez identificadores, com o [exemplo educacional publicado por Trevoir Williams em 2024](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/tree/095eb489942b6860842ddb2ff8f213003078c270/ConferenceAttendees.Api/Data/Configurations).
 
-O [README do exemplo](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/blob/095eb489942b6860842ddb2ff8f213003078c270/README.md) o associa ao curso [ASP.NET Core – Cloud-Native App Development](https://www.udemy.com/course/aspnet-core-cloud-native-app-development/). Este repositório se concentra na API. A atualização para .NET 10, a execução local com SQLite, os contratos de entrada e saída, as proteções de integridade, a autenticação, os testes e o painel web fazem parte da revisão posterior.
+O [README do exemplo](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/blob/095eb489942b6860842ddb2ff8f213003078c270/README.md) o associa ao curso [ASP.NET Core – Cloud-Native App Development](https://www.udemy.com/course/aspnet-core-cloud-native-app-development/). Este repositório se concentra na API. A atualização para .NET 10, a execução local com SQLite, os contratos de entrada e saída, as proteções de integridade, a autenticação, os testes, o console e a interface de gestão fazem parte da revisão posterior.
 
 O histórico original deste repositório não inclui um arquivo de licença.
