@@ -4,9 +4,9 @@
 
 API REST em C# para cadastrar participantes de uma conferência e consultar como souberam do evento. Cada participante tem dados de contato, empresa e vínculos com três catálogos editáveis — gênero, cargo e origem de indicação.
 
-O projeto de estudo usa **ASP.NET Core 10** com controllers, **Entity Framework Core 10**, SQL Server e SQLite. O Swagger UI permite experimentar o fluxo completo no navegador.
+O projeto de estudo usa **ASP.NET Core 10** com controllers, **Entity Framework Core 10**, SQL Server e SQLite. O painel de testes em HTML, CSS e JavaScript permite experimentar os 21 endpoints no navegador. O próprio ASP.NET Core serve o painel, sem dependências de frontend ou etapa de compilação adicional.
 
-![Swagger UI com as cinco operações de participantes](docs/swagger.png)
+![Painel de testes com a consulta de cargos e o JSON retornado pela API](docs/console.png)
 
 ## Executar localmente
 
@@ -18,11 +18,24 @@ cd conference-attendees-api
 dotnet run --project ConferenceAttendees.API --launch-profile http
 ```
 
-Abra o [Swagger UI](http://localhost:5176/swagger) ou consulte o [documento OpenAPI](http://localhost:5176/swagger/v1/swagger.json). O perfil `http` usa o ambiente `Development`. Sem uma conexão SQL Server configurada, a primeira execução cria o arquivo local `ConferenceAttendees.API/conference.db` com dez opções distribuídas pelos três catálogos.
+Abra o [painel de testes](http://localhost:5176/). O [Swagger UI](http://localhost:5176/swagger) e o [documento OpenAPI](http://localhost:5176/swagger/v1/swagger.json) também ficam disponíveis. O perfil `http` usa o ambiente `Development`. Sem uma conexão SQL Server configurada, a primeira execução cria o arquivo local `ConferenceAttendees.API/conference.db` com dez opções distribuídas pelos três catálogos.
 
 > O perfil de desenvolvimento permite acesso anônimo. Mantenha-o em localhost e use dados fictícios. O arquivo SQLite fica fora do Git e conserva os dados entre execuções.
 
-### Experimentar o cadastro
+### Usar o painel de testes
+
+A tela inicial consulta os cargos e exibe o status HTTP, a duração e o corpo da resposta. Para testar um cadastro, siga estes passos.
+
+1. Escolha **Participantes → Cadastrar participante**. Revise os dados fictícios, selecione as opções dos catálogos e clique em **Enviar**. Para testar entradas inválidas, alterne de **Formulário** para **JSON**.
+2. Na resposta `201 Created`, abra **Tabela**. Os ícones da linha permitem consultar, editar ou excluir o registro. A aba **Cabeçalhos** mostra o endereço em `Location`.
+3. Em **Listar participantes**, ajuste a página e a quantidade por página. Nas operações por ID, escolha um dos primeiros 100 participantes ou cole o identificador desejado.
+4. Ao terminar, exclua o cadastro de teste. O painel pede confirmação antes de enviar a exclusão.
+
+Use a busca para localizar operações pelo verbo HTTP, caminho ou nome. **Início → Identificar serviço** consulta `GET /api/Home`.
+
+### Experimentar o cadastro no Swagger
+
+![Swagger UI com as cinco operações de participantes](docs/swagger.png)
 
 1. Em `POST /api/Attendees`, clique em **Try it out** e depois em **Execute**. O exemplo já usa IDs da base inicial.
 2. Copie o endereço do cabeçalho `Location` na resposta `201 Created` e abra-o para consultar o participante.
@@ -68,7 +81,7 @@ O SQLite de desenvolvimento usa `EnsureCreated` e não recebe as migrações do 
 
 ### Fora de Development
 
-Configure SQL Server, HTTPS e um provedor de identidade OpenID Connect. A API exige um token de acesso JWT em `Authorization: Bearer <token>` em todos os controllers. O Swagger fica desativado.
+Configure SQL Server, HTTPS e um provedor de identidade OpenID Connect. A API exige um token de acesso JWT em `Authorization: Bearer <token>` em todos os controllers. O painel de testes e o Swagger ficam desativados.
 
 | Variável | Valor esperado |
 | --- | --- |
@@ -92,6 +105,6 @@ Os [testes de integração](ConferenceAttendees.API.Tests) usam xUnit e `WebAppl
 
 Os [três commits iniciais](https://github.com/ddcsilva/conference-attendees-api/commits/55426c57ab2d63b07ee87d299d0ce3ecb4da07f2) foram registrados por Danilo Silva em 22 de março de 2025. Eles contêm uma API em .NET 8 com SQL Server. Os três arquivos de configuração dos catálogos coincidem, inclusive nos dez identificadores, com o [exemplo educacional publicado por Trevoir Williams em 2024](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/tree/095eb489942b6860842ddb2ff8f213003078c270/ConferenceAttendees.Api/Data/Configurations).
 
-O [README do exemplo](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/blob/095eb489942b6860842ddb2ff8f213003078c270/README.md) o associa ao curso [ASP.NET Core – Cloud-Native App Development](https://www.udemy.com/course/aspnet-core-cloud-native-app-development/). Este repositório se concentra na API. A atualização para .NET 10, a execução local com SQLite, os contratos de entrada e saída, as proteções de integridade, a autenticação e os testes fazem parte da revisão posterior.
+O [README do exemplo](https://github.com/trevoirwilliams/ConferenceAttendees.CloudNativeDevelopment/blob/095eb489942b6860842ddb2ff8f213003078c270/README.md) o associa ao curso [ASP.NET Core – Cloud-Native App Development](https://www.udemy.com/course/aspnet-core-cloud-native-app-development/). Este repositório se concentra na API. A atualização para .NET 10, a execução local com SQLite, os contratos de entrada e saída, as proteções de integridade, a autenticação, os testes e o painel web fazem parte da revisão posterior.
 
 O histórico original deste repositório não inclui um arquivo de licença.

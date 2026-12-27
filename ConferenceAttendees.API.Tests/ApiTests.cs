@@ -141,6 +141,17 @@ public sealed class ApiTests : IDisposable
         Assert.Equal("Bruna", Assert.Single(page!).FirstName);
     }
 
+    [Theory]
+    [InlineData("/", "text/html")]
+    [InlineData("/console.js", "text/javascript")]
+    [InlineData("/console.css", "text/css")]
+    public async Task Development_ConsoleAssets_AreServed(string path, string mediaType)
+    {
+        using var response = await client.GetAsync(path);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(mediaType, response.Content.Headers.ContentType?.MediaType);
+    }
+
     [Fact]
     public async Task Swagger_InitialDatabase_AcceptsPublishedExample()
     {

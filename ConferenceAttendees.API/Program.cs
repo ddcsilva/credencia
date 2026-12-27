@@ -83,7 +83,8 @@ if (app.Environment.IsDevelopment())
         options.DocumentTitle = "Conference Attendees API";
         options.DisplayRequestDuration();
     });
-    app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
 }
 else
 {
